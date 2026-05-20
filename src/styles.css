@@ -1,0 +1,181 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ────────────────────────────────────────────────────────────────
+   Bloom — a cozy gratitude garden design system.
+   Pastel sky → meadow gradients, soft glass cards, rounded
+   everything. All colors live here as oklch tokens so components
+   stay clean (no bg-pink-300 sprinkled in JSX).
+   ──────────────────────────────────────────────────────────────── */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 14px);
+  --radius-3xl: calc(var(--radius) + 24px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sky: var(--sky);
+  --color-meadow: var(--meadow);
+  --color-petal: var(--petal);
+  --color-sunshine: var(--sunshine);
+  --color-bark: var(--bark);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Sky-pink dawn over a meadow */
+  --background: oklch(0.985 0.018 95);
+  --foreground: oklch(0.28 0.04 280);
+
+  --card: oklch(1 0 0 / 0.7);
+  --card-foreground: oklch(0.28 0.04 280);
+
+  --popover: oklch(0.99 0.008 95);
+  --popover-foreground: oklch(0.28 0.04 280);
+
+  --primary: oklch(0.72 0.14 155);          /* meadow green */
+  --primary-foreground: oklch(0.99 0.01 150);
+
+  --secondary: oklch(0.92 0.05 25);          /* warm peach */
+  --secondary-foreground: oklch(0.35 0.08 30);
+
+  --muted: oklch(0.95 0.02 90);
+  --muted-foreground: oklch(0.5 0.04 280);
+
+  --accent: oklch(0.85 0.1 340);             /* petal pink */
+  --accent-foreground: oklch(0.3 0.08 340);
+
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.99 0.01 25);
+
+  --border: oklch(0.9 0.02 90 / 0.6);
+  --input: oklch(0.92 0.02 90);
+  --ring: oklch(0.72 0.14 155);
+
+  /* Named scene tokens */
+  --sky: oklch(0.93 0.05 240);
+  --meadow: oklch(0.85 0.12 145);
+  --petal: oklch(0.88 0.09 340);
+  --sunshine: oklch(0.92 0.13 90);
+  --bark: oklch(0.45 0.06 50);
+
+  /* Signature gradients */
+  --gradient-dawn: linear-gradient(
+    180deg,
+    oklch(0.95 0.05 25) 0%,
+    oklch(0.93 0.06 320) 45%,
+    oklch(0.92 0.07 240) 100%
+  );
+  --gradient-meadow: linear-gradient(
+    180deg,
+    oklch(0.92 0.05 145 / 0) 0%,
+    oklch(0.85 0.12 145 / 0.55) 100%
+  );
+  --gradient-bloom: linear-gradient(
+    135deg,
+    oklch(0.88 0.09 340) 0%,
+    oklch(0.92 0.13 90) 100%
+  );
+
+  --shadow-soft: 0 10px 40px -10px oklch(0.5 0.1 280 / 0.18);
+  --shadow-bloom: 0 20px 60px -20px oklch(0.72 0.14 155 / 0.35);
+}
+
+.dark {
+  --background: oklch(0.22 0.04 270);
+  --foreground: oklch(0.95 0.02 90);
+  --card: oklch(0.28 0.04 270 / 0.6);
+  --card-foreground: oklch(0.95 0.02 90);
+  --popover: oklch(0.25 0.04 270);
+  --popover-foreground: oklch(0.95 0.02 90);
+  --primary: oklch(0.78 0.14 155);
+  --primary-foreground: oklch(0.2 0.04 270);
+  --secondary: oklch(0.35 0.06 30);
+  --secondary-foreground: oklch(0.95 0.02 90);
+  --muted: oklch(0.3 0.03 270);
+  --muted-foreground: oklch(0.7 0.03 270);
+  --accent: oklch(0.5 0.12 340);
+  --accent-foreground: oklch(0.98 0.02 340);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0.02 25);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.12);
+  --ring: oklch(0.78 0.14 155);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    min-height: 100%;
+  }
+  body {
+    background: var(--gradient-dawn);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-dawn { background: var(--gradient-dawn); }
+  .bg-gradient-meadow { background: var(--gradient-meadow); }
+  .bg-gradient-bloom { background: var(--gradient-bloom); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-bloom { box-shadow: var(--shadow-bloom); }
+  .glass {
+    background: oklch(1 0 0 / 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid oklch(1 0 0 / 0.6);
+  }
+  .dark .glass {
+    background: oklch(0.28 0.04 270 / 0.5);
+    border-color: oklch(1 0 0 / 0.08);
+  }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float { animation: float-soft 6s ease-in-out infinite; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+.animate-sway { animation: sway 5s ease-in-out infinite; transform-origin: bottom center; }
